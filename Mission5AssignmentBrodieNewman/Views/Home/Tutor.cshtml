@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Tutor Calculator";
+    // Change this to your real rate
+    var hourlyRate = 40.0;
+}
+
+<h1 class="mb-4">Photography Tutor Calculator</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form id="tutorForm" novalidate>
+            <div class="mb-3">
+                <label for="hoursInput" class="form-label">Number of hours needed</label>
+                <input type="number" class="form-control" id="hoursInput" min="0" step="0.5" />
+                <div class="text-danger mt-1 d-none" id="hoursError">
+                    Please enter a positive number of hours.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="rateInput" class="form-label">Rate per hour (USD)</label>
+                <input type="text" class="form-control" id="rateInput"
+                       value="@hourlyRate" readonly />
+            </div>
+
+            <div class="mb-3">
+                <button type="button" class="btn btn-success" id="calculateButton">
+                    Calculate Total
+                </button>
+                <button type="reset" class="btn btn-secondary ms-2" id="clearButton">
+                    Clear
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <label for="totalOutput" class="form-label">Total cost (USD)</label>
+                <input type="text" class="form-control" id="totalOutput" readonly />
+            </div>
+        </form>
+
+        <p class="mt-3">
+            Use this simple calculator to estimate the cost of personalized tutoring sessions
+            about this hobby. You can always contact me to customize a package.
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/tutorCalculator.js"></script>
+}

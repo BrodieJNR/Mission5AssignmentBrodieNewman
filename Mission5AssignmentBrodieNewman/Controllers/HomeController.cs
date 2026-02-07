@@ -2,7 +2,8 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Mission5AssignmentBrodieNewman.Models;
 
-namespace Mission5AssignmentBrodieNewman.Controllers
+
+namespace MyHobbyMvc.Controllers
 {
     public class HomeController : Controller
     {
@@ -11,15 +12,10 @@ namespace Mission5AssignmentBrodieNewman.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Tutor()
         {
             return View();
         }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
     }
 }
+
